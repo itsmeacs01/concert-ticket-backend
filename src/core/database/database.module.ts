@@ -19,7 +19,7 @@ import { entities } from './entities';
           database: configService.getOrThrow('POSTGRES_DB'),
           entities,
           logging: true,
-          synchronize: isDevelopment,
+          synchronize: !!isDevelopment,
           migrations: [__dirname + '/migrations/*{.ts,.js}'],
           migrationsRun: true,
           migrationsTransactionMode: 'each',
