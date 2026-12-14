@@ -10,9 +10,21 @@ import { TicketTierModule } from './modules/ticket-tier/ticket-tier.module';
 import { TicketModule } from './modules/ticket/ticket.module';
 import { BookingModule } from './modules/booking/booking.module';
 import { BookingItemModule } from './modules/booking-item/booking-item.module';
+import { SweeperModule } from './modules/sweeper/sweeper.module';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, RedisModule, UserModule, EventModule, TicketTierModule, TicketModule, BookingModule, BookingItemModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    DatabaseModule,
+    RedisModule,
+    UserModule,
+    EventModule,
+    TicketTierModule,
+    TicketModule,
+    BookingModule,
+    BookingItemModule,
+    SweeperModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
