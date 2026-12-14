@@ -1,34 +1,36 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { BookingService } from './booking.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
-import { UpdateBookingDto } from './dto/update-booking.dto';
+import { ListBookingsQueryDto } from './dto/list-bookings-query.dto';
 
-@Controller('booking')
+@Controller('bookings')
 export class BookingController {
-  constructor(private readonly bookingService: BookingService) {}
+  constructor(private readonly bookingService: BookingService) { }
 
   @Post()
-  create(@Body() createBookingDto: CreateBookingDto) {
-    return this.bookingService.create(createBookingDto);
+  create(
+    @Body() createBookingDto: CreateBookingDto,
+    @Headers('idempotency-key') idempotencyKey: string,
+  ) {
+    return this.bookingService.create(createBookingDto, idempotencyKey);
   }
 
   @Get()
-  findAll() {
-    return this.bookingService.findAll();
+  findByEmail(@Query() query: ListBookingsQueryDto) {
+    return this.bookingService.findByEmail(query.email);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.bookingService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateBookingDto: UpdateBookingDto) {
-    return this.bookingService.update(+id, updateBookingDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.bookingService.remove(+id);
+  findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return this.bookingService.getById(id);
   }
 }

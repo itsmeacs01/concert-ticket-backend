@@ -1,6 +1,8 @@
 import { ValidationError } from 'class-validator';
 import { HttpException } from '@nestjs/common';
 
+export * from './transaction';
+
 const flattenValidationErrors = (
   errors: ValidationError[],
   prefix = '',
