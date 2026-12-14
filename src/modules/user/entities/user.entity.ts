@@ -14,9 +14,6 @@ export class User extends BaseEntity {
   @Column({ name: 'full_name', type: 'varchar', length: 255 })
   fullName!: string;
 
-  @Column({ name: 'country_code', type: 'char', length: 2 })
-  countryCode!: string;
-
   @Column({ type: 'varchar', length: 255, nullable: true, select: false })
   otp?: string | null;
 
