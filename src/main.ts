@@ -19,7 +19,7 @@ async function bootstrap() {
       credentials: true,
       preflightContinue: false,
       optionsSuccessStatus: 200,
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
       exposedHeaders: ['Set-Cookie'],
     },
   });

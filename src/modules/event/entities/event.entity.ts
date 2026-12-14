@@ -1,4 +1,4 @@
-import { Column, Entity, OneToMany } from 'typeorm';
+import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../../shared';
 import { TicketTier } from '../../ticket-tier/entities/ticket-tier.entity';
 import { Booking } from '../../booking/entities/booking.entity';
@@ -13,6 +13,10 @@ export enum EventStatus {
 export class Event extends BaseEntity {
   @Column({ type: 'varchar', length: 255 })
   name!: string;
+
+  @Index('UQ_events_slug', { unique: true })
+  @Column({ type: 'varchar', length: 280 })
+  slug!: string;
 
   @Column({ type: 'text', nullable: true })
   description?: string | null;

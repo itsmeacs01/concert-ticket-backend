@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { EventService } from './event.service';
 
 @Controller('events')
@@ -10,13 +10,13 @@ export class EventController {
     return this.eventService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.eventService.findOne(id);
+  @Get(':slug')
+  findOne(@Param('slug') slug: string) {
+    return this.eventService.findBySlug(slug);
   }
 
-  @Get(':id/availability')
-  getAvailability(@Param('id', ParseUUIDPipe) id: string) {
-    return this.eventService.getAvailability(id);
+  @Get(':slug/availability')
+  getAvailability(@Param('slug') slug: string) {
+    return this.eventService.getAvailabilityBySlug(slug);
   }
 }

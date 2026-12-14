@@ -35,23 +35,23 @@ export class EventService {
       .getMany();
   }
 
-  async findOne(id: string): Promise<Event> {
+  async findBySlug(slug: string): Promise<Event> {
     const event = await this.eventRepo
       .createQueryBuilder('event')
       .leftJoinAndSelect('event.ticketTiers', 'tier')
-      .where('event.id = :id', { id })
+      .where('event.slug = :slug', { slug })
       .andWhere('event.status = :status', { status: EventStatus.PUBLISHED })
       .orderBy('tier.displayOrder', 'ASC')
       .getOne();
 
     if (!event) {
-      throw new NotFoundException(`Event ${id} not found`);
+      throw new NotFoundException(`Event ${slug} not found`);
     }
     return event;
   }
 
-  async getAvailability(eventId: string): Promise<TierAvailability[]> {
-    await this.assertPublished(eventId);
+  async getAvailabilityBySlug(slug: string): Promise<TierAvailability[]> {
+    const eventId = await this.resolvePublishedIdBySlug(slug);
     return this.redisService.wrap(
       CacheKeys.availability.byEventId(eventId),
       () => this.computeAvailability(eventId),
@@ -59,14 +59,15 @@ export class EventService {
     );
   }
 
-  private async assertPublished(eventId: string): Promise<void> {
+  private async resolvePublishedIdBySlug(slug: string): Promise<string> {
     const event = await this.eventRepo.findOne({
-      where: { id: eventId },
+      where: { slug },
       select: { id: true, status: true },
     });
     if (!event || event.status !== EventStatus.PUBLISHED) {
-      throw new NotFoundException(`Event ${eventId} not found`);
+      throw new NotFoundException(`Event ${slug} not found`);
     }
+    return event.id;
   }
 
   private async computeAvailability(
